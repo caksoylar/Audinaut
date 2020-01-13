@@ -168,7 +168,9 @@ public class SubsonicFragmentActivity extends SubsonicActivity implements Downlo
         slideUpPanel = findViewById(R.id.slide_up_panel);
         panelSlideListener = new SlidingUpPanelLayout.PanelSlideListener() {
             @Override
-            public void onPanelSlide(View panel, float slideOffset) {}
+            public void onPanelSlide(View panel, float slideOffset) {
+                Util.hideKeyboard(panel);
+            }
 
             @Override
             public void onPanelStateChanged(View panel, PanelState previousState, PanelState newState) {

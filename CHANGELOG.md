@@ -2,6 +2,7 @@ Changelog
 =========
 
 ## Unreleased
+* Dismiss the soft keyboard when sliding the Now Playing panel
 * Handle a missing theme preference while preserving custom toolbar themes
 * Remove unused background user requests and caching
 * Keep Now Playing open when returning to the app through a normal launch intent
