@@ -58,6 +58,10 @@ public final class ThemeUtil {
     }
 
     private static int getThemeRes(Context context, String theme) {
+        if (theme == null) {
+            theme = THEME_LIGHT;
+        }
+
         if (context instanceof SubsonicFragmentActivity || context instanceof SettingsActivity) {
             if (Util.getPreferences(context).getBoolean(Constants.PREFERENCES_KEY_COLOR_ACTION_BAR, true)) {
                 switch (theme) {

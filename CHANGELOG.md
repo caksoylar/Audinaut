@@ -2,6 +2,7 @@ Changelog
 =========
 
 ## Unreleased
+* Handle a missing theme preference while preserving custom toolbar themes
 * Remove unused background user requests and caching
 * Keep Now Playing open when returning to the app through a normal launch intent
 * Restore the Now Playing panel and toolbar consistently after activity recreation
