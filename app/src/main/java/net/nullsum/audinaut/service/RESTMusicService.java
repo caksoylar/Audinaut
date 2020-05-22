@@ -30,7 +30,6 @@ import net.nullsum.audinaut.domain.MusicFolder;
 import net.nullsum.audinaut.domain.Playlist;
 import net.nullsum.audinaut.domain.SearchCritera;
 import net.nullsum.audinaut.domain.SearchResult;
-import net.nullsum.audinaut.domain.User;
 import net.nullsum.audinaut.fragments.MainFragment;
 import net.nullsum.audinaut.service.parser.EntryListParser;
 import net.nullsum.audinaut.service.parser.ErrorParser;
@@ -42,7 +41,6 @@ import net.nullsum.audinaut.service.parser.PlaylistParser;
 import net.nullsum.audinaut.service.parser.PlaylistsParser;
 import net.nullsum.audinaut.service.parser.RandomSongsParser;
 import net.nullsum.audinaut.service.parser.SearchResult2Parser;
-import net.nullsum.audinaut.service.parser.UserParser;
 import net.nullsum.audinaut.util.Constants;
 import net.nullsum.audinaut.util.FileUtil;
 import net.nullsum.audinaut.util.Pair;
@@ -681,30 +679,6 @@ public class RESTMusicService implements MusicService {
 
         try (Response response = client.newCall(request).execute()) {
             return new RandomSongsParser(context, getInstance(context)).parse(response.body().byteStream());
-        }
-    }
-
-    @Override
-    public User getUser(boolean refresh, String username, Context context, ProgressListener progressListener) throws Exception {
-        String url = getRestUrl(context, "getUser");
-
-        RequestBody formBody = new FormBody.Builder()
-                .add("username", username)
-                .build();
-
-        Request request = new Request.Builder()
-                .url(url)
-                .post(formBody)
-                .build();
-
-        try (Response response = client.newCall(request).execute()) {
-            List<User> users = new UserParser(context, getInstance(context)).parse(response.body().byteStream());
-            if (users.size() > 0) {
-                // Should only have returned one anyways
-                return users.get(0);
-            } else {
-                return null;
-            }
         }
     }
 

@@ -28,7 +28,6 @@ import net.nullsum.audinaut.domain.MusicFolder;
 import net.nullsum.audinaut.domain.Playlist;
 import net.nullsum.audinaut.domain.SearchCritera;
 import net.nullsum.audinaut.domain.SearchResult;
-import net.nullsum.audinaut.domain.User;
 import net.nullsum.audinaut.util.ProgressListener;
 import net.nullsum.audinaut.util.SilentBackgroundTask;
 
@@ -86,8 +85,6 @@ public interface MusicService {
     List<Genre> getGenres(boolean refresh, Context context, ProgressListener progressListener) throws Exception;
 
     MusicDirectory getSongsByGenre(String genre, int count, int offset, Context context, ProgressListener progressListener) throws Exception;
-
-    User getUser(boolean refresh, String username, Context context, ProgressListener progressListener) throws Exception;
 
     void setInstance(Integer instance) throws Exception;
 }
