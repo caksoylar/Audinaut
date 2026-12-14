@@ -334,6 +334,12 @@ public class SubsonicFragmentActivity extends SubsonicActivity implements Downlo
                 openNowPlaying();
             }
         } else {
+            boolean leavingNowPlaying = intent.hasExtra(Constants.INTENT_EXTRA_VIEW_ALBUM)
+                    || intent.hasExtra(Constants.INTENT_EXTRA_FRAGMENT_TYPE)
+                    || intent.hasExtra(Constants.INTENT_EXTRA_NAME_DOWNLOAD_VIEW);
+            if (leavingNowPlaying && slideUpPanel.getPanelState() == SlidingUpPanelLayout.PanelState.EXPANDED) {
+                closeNowPlaying();
+            }
             setIntent(intent);
         }
         if (drawer != null) {
@@ -386,7 +392,7 @@ public class SubsonicFragmentActivity extends SubsonicActivity implements Downlo
         if (secondaryFragment != null) {
             savedInstanceState.putString(Constants.MAIN_NOW_PLAYING_SECONDARY, secondaryFragment.getTag());
         }
-        savedInstanceState.putInt(Constants.MAIN_SLIDE_PANEL_STATE, slideUpPanel.getPanelState().hashCode());
+        savedInstanceState.putString(Constants.MAIN_SLIDE_PANEL_STATE, slideUpPanel.getPanelState().name());
     }
 
     @Override
@@ -413,7 +419,8 @@ public class SubsonicFragmentActivity extends SubsonicActivity implements Downlo
             drawerToggle.setDrawerIndicatorEnabled(false);
         }
 
-        if (savedInstanceState.getInt(Constants.MAIN_SLIDE_PANEL_STATE, -1) == SlidingUpPanelLayout.PanelState.EXPANDED.hashCode()) {
+        if (PanelState.EXPANDED.name().equals(savedInstanceState.getString(Constants.MAIN_SLIDE_PANEL_STATE))) {
+            slideUpPanel.setPanelState(PanelState.EXPANDED);
             panelSlideListener.onPanelStateChanged(null, null, PanelState.EXPANDED);
         }
     }

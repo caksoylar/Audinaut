@@ -1,6 +1,10 @@
 Changelog
 =========
 
+## Unreleased
+* Keep Now Playing open when returning to the app through a normal launch intent
+* Restore the Now Playing panel and toolbar consistently after activity recreation
+
 ## Version 0.3.2
 _2018-07-05_
 * Prevent now playing from closing upon resuming
