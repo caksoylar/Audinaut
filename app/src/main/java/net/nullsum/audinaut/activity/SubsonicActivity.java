@@ -908,7 +908,7 @@ public class SubsonicActivity extends AppCompatActivity implements OnItemSelecte
             PrintWriter printWriter = null;
             try {
 
-                PackageInfo packageInfo = context.getPackageManager().getPackageInfo("net.nullsum.audinaut", 0);
+                PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
                 file = new File(Environment.getExternalStorageDirectory(), "audinaut-stacktrace.txt");
                 printWriter = new PrintWriter(file);
                 printWriter.println("Subsonic version name: " + packageInfo.versionName);

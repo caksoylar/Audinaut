@@ -35,6 +35,7 @@ import android.os.PowerManager;
 import android.support.v4.util.LruCache;
 import android.util.Log;
 
+import net.nullsum.audinaut.BuildConfig;
 import net.nullsum.audinaut.R;
 import net.nullsum.audinaut.activity.SubsonicActivity;
 import net.nullsum.audinaut.audiofx.AudioEffectsController;
@@ -75,14 +76,14 @@ import static net.nullsum.audinaut.domain.PlayerState.STOPPED;
  * @version $Id$
  */
 public class DownloadService extends Service {
-    public static final String CMD_PLAY = "net.nullsum.audinaut.CMD_PLAY";
-    public static final String CMD_TOGGLEPAUSE = "net.nullsum.audinaut.CMD_TOGGLEPAUSE";
-    public static final String CMD_PAUSE = "net.nullsum.audinaut.CMD_PAUSE";
-    public static final String CMD_STOP = "net.nullsum.audinaut.CMD_STOP";
-    public static final String CMD_PREVIOUS = "net.nullsum.audinaut.CMD_PREVIOUS";
-    public static final String CMD_NEXT = "net.nullsum.audinaut.CMD_NEXT";
-    public static final String CANCEL_DOWNLOADS = "net.nullsum.audinaut.CANCEL_DOWNLOADS";
-    public static final String START_PLAY = "net.nullsum.audinaut.START_PLAYING";
+    public static final String CMD_PLAY = BuildConfig.APPLICATION_ID + ".CMD_PLAY";
+    public static final String CMD_TOGGLEPAUSE = BuildConfig.APPLICATION_ID + ".CMD_TOGGLEPAUSE";
+    public static final String CMD_PAUSE = BuildConfig.APPLICATION_ID + ".CMD_PAUSE";
+    public static final String CMD_STOP = BuildConfig.APPLICATION_ID + ".CMD_STOP";
+    public static final String CMD_PREVIOUS = BuildConfig.APPLICATION_ID + ".CMD_PREVIOUS";
+    public static final String CMD_NEXT = BuildConfig.APPLICATION_ID + ".CMD_NEXT";
+    public static final String CANCEL_DOWNLOADS = BuildConfig.APPLICATION_ID + ".CANCEL_DOWNLOADS";
+    public static final String START_PLAY = BuildConfig.APPLICATION_ID + ".START_PLAYING";
     public static final int FAST_FORWARD = 30000;
     public static final int REWIND = 10000;
     public static final int METADATA_UPDATED_ALL = 0;

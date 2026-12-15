@@ -95,7 +95,7 @@
 
         <service
             android:name=".service.DownloadService"
-            android:label="Audinaut Playback Service" />
+            android:label="@string/service.playback" />
 
         <service android:name="net.nullsum.audinaut.service.sync.AuthenticatorService">
             <intent-filter>
@@ -109,7 +109,7 @@
 
         <service
             android:name="net.nullsum.audinaut.service.HeadphoneListenerService"
-            android:label="Audinaut Headphone Listener" />
+            android:label="@string/service.headphone_listener" />
 
         <receiver android:name="net.nullsum.audinaut.receiver.BootReceiver">
             <intent-filter>
@@ -181,7 +181,7 @@
 
         <provider
             android:name="net.nullsum.audinaut.provider.AudinautSearchProvider"
-            android:authorities="net.nullsum.audinaut.provider.AudinautSearchProvider" />
+            android:authorities="${applicationId}.provider.AudinautSearchProvider" />
 
         <meta-data
             android:name="android.app.default_searchable"

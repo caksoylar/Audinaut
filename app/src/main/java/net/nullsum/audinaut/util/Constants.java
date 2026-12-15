@@ -18,6 +18,8 @@
  */
 package net.nullsum.audinaut.util;
 
+import net.nullsum.audinaut.BuildConfig;
+
 /**
  * @author Sindre Mehus
  * @version $Id$
@@ -141,12 +143,12 @@ public final class Constants {
     public static final String FRAGMENT_POSITION = "fragmentPosition";
 
     // Name of the preferences file.
-    public static final String PREFERENCES_FILE_NAME = "net.nullsum.audinaut_preferences";
+    public static final String PREFERENCES_FILE_NAME = BuildConfig.APPLICATION_ID + "_preferences";
 
     // Account prefs
     public static final String SYNC_ACCOUNT_NAME = "Subsonic Account";
-    public static final String SYNC_ACCOUNT_TYPE = "Audinaut";
-    public static final String SYNC_ACCOUNT_PLAYLIST_AUTHORITY = "net.nullsum.audinaut.playlists.provider";
+    public static final String SYNC_ACCOUNT_TYPE = BuildConfig.APPLICATION_ID;
+    public static final String SYNC_ACCOUNT_PLAYLIST_AUTHORITY = BuildConfig.APPLICATION_ID + ".playlists.provider";
 
     public static final String TASKER_EXTRA_BUNDLE = "com.twofortyfouram.locale.intent.extra.BUNDLE";
 

@@ -25,6 +25,7 @@ import android.database.Cursor;
 import android.database.MatrixCursor;
 import android.net.Uri;
 
+import net.nullsum.audinaut.BuildConfig;
 import net.nullsum.audinaut.R;
 import net.nullsum.audinaut.domain.Artist;
 import net.nullsum.audinaut.domain.MusicDirectory;
@@ -45,7 +46,7 @@ import java.util.List;
  */
 public class AudinautSearchProvider extends ContentProvider {
 
-    private static final String RESOURCE_PREFIX = "android.resource://net.nullsum.audinaut/";
+    private static final String RESOURCE_PREFIX = "android.resource://" + BuildConfig.APPLICATION_ID + "/";
     private static final String[] COLUMNS = {"_id",
             SearchManager.SUGGEST_COLUMN_TEXT_1,
             SearchManager.SUGGEST_COLUMN_TEXT_2,

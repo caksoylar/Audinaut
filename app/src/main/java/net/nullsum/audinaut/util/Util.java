@@ -50,6 +50,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import net.nullsum.audinaut.BuildConfig;
 import net.nullsum.audinaut.R;
 import net.nullsum.audinaut.adapter.DetailsAdapter;
 import net.nullsum.audinaut.domain.MusicDirectory;
@@ -80,8 +81,8 @@ import okhttp3.HttpUrl;
  * @version $Id$
  */
 public final class Util {
-    private static final String EVENT_META_CHANGED = "net.nullsum.audinaut.EVENT_META_CHANGED";
-    private static final String EVENT_PLAYSTATE_CHANGED = "net.nullsum.audinaut.EVENT_PLAYSTATE_CHANGED";
+    private static final String EVENT_META_CHANGED = BuildConfig.APPLICATION_ID + ".EVENT_META_CHANGED";
+    private static final String EVENT_PLAYSTATE_CHANGED = BuildConfig.APPLICATION_ID + ".EVENT_PLAYSTATE_CHANGED";
     private static final String AVRCP_PLAYSTATE_CHANGED = "com.android.music.playstatechanged";
     private static final String AVRCP_METADATA_CHANGED = "com.android.music.metachanged";
     private static final String TAG = Util.class.getSimpleName();
@@ -1100,7 +1101,7 @@ public final class Util {
             intent.putExtra("duration", (long) downloadService.getPlayerDuration());
             intent.putExtra("position", (long) downloadService.getPlayerPosition());
             intent.putExtra("coverart", albumArtFile.getAbsolutePath());
-            intent.putExtra("package", "net.nullsum.audinaut");
+            intent.putExtra("package", context.getPackageName());
         } else {
             intent.putExtra("track", "");
             intent.putExtra("artist", "");
@@ -1110,7 +1111,7 @@ public final class Util {
             intent.putExtra("duration", (long) 0);
             intent.putExtra("position", (long) 0);
             intent.putExtra("coverart", "");
-            intent.putExtra("package", "net.nullsum.audinaut");
+            intent.putExtra("package", context.getPackageName());
         }
     }
 

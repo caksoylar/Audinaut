@@ -2,7 +2,7 @@
 <searchable xmlns:android="http://schemas.android.com/apk/res/android"
     android:hint="@string/search.title"
     android:label="@string/common.appname"
-    android:searchSuggestAuthority="net.nullsum.audinaut.provider.AudinautSearchProvider"
+    android:searchSuggestAuthority="@string/search_provider_authority"
     android:searchSuggestIntentAction="android.intent.action.VIEW"
     android:searchSuggestSelection=" unused"
     android:voiceLanguageModel="web_search"

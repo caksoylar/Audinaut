@@ -5,6 +5,10 @@ An [Airsonic] client for Android.
 
 ## Android builds
 
+This fork installs as **AudinautTest** (`net.nullsum.audinaut.test`) alongside
+the official app. It has separate settings, accounts, and default cache storage;
+existing app data is not automatically transferred.
+
 Pushes to `dev` build debug and release APKs in GitHub Actions, available
 together in the `audinaut-api19-debug` artifact on the workflow run. The APKs support Android
 4.4 (API 19), including Android 4.4.3. It compiles against API 27 using build

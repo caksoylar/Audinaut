@@ -6,12 +6,14 @@ android {
     buildToolsVersion "28.0.3"
 
     defaultConfig {
-        applicationId "net.nullsum.audinaut"
+        applicationId "net.nullsum.audinaut.test"
+        resValue "string", "search_provider_authority", "${applicationId}.provider.AudinautSearchProvider"
+        resValue "string", "sync_account_type", applicationId
         minSdkVersion 19
         targetSdkVersion 27
         versionCode 197
         versionName '0.3.2'
-        setProperty("archivesBaseName", "Audinaut $versionName")
+        setProperty("archivesBaseName", "AudinautTest $versionName")
         resConfigs "de", "es", "fr", "hu", "nl", "pt-rPT", "ru", "sv"
     }
 

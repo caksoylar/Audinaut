@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="common.appname">Audinaut</string>
+    <string name="common.appname" translatable="false">AudinautTest</string>
+    <string name="service.playback">AudinautTest Playback Service</string>
+    <string name="service.headphone_listener">AudinautTest Headphone Listener</string>
     <string name="common.ok">OK</string>
     <string name="common.save">Save</string>
     <string name="common.cancel">Cancel</string>
@@ -281,10 +283,10 @@
     <string name="equalizer.db_size">%d dB</string>
     <string name="equalizer.bass_size">%d mille</string>
 
-    <string name="widget.4x1">Audinaut (4x1)</string>
-    <string name="widget.4x2">Audinaut (4x2)</string>
-    <string name="widget.4x3">Audinaut (4x3)</string>
-    <string name="widget.4x4">Audinaut (4x4)</string>
+    <string name="widget.4x1">AudinautTest (4x1)</string>
+    <string name="widget.4x2">AudinautTest (4x2)</string>
+    <string name="widget.4x3">AudinautTest (4x3)</string>
+    <string name="widget.4x4">AudinautTest (4x4)</string>
     <string name="widget.initial_text">Touch to select music</string>
     <string name="widget.sdcard_busy">SD card unavailable</string>
     <string name="widget.sdcard_missing">No SD card</string>
@@ -299,7 +301,7 @@
 
     <string name="tasker.start_playing">Start playing</string>
     <string name="tasker.start_playing_shuffled">Start playing in Shuffle Mode</string>
-    <string name="tasker.start_playing_title">Tasker -> Start Audinaut</string>
+    <string name="tasker.start_playing_title">Tasker -> Start AudinautTest</string>
     <string name="tasker.edit_shuffle_mode">Start in shuffle mode: </string>
     <string name="tasker.edit_shuffle_start_year">Shuffle start year:</string>
     <string name="tasker.edit_shuffle_end_year">Shuffle end year:</string>
