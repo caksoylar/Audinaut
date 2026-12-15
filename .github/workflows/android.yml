@@ -43,6 +43,48 @@ jobs:
       - name: Build debug and release APKs (Android 4.4.3 / API 19 minimum)
         run: env -u ANDROID_NDK_HOME ./gradlew --no-daemon --console=plain assembleDebug assembleRelease
 
+      - name: Sign release APK
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [[ -z "$ANDROID_KEYSTORE_BASE64" && -z "$ANDROID_KEYSTORE_PASSWORD" && -z "$ANDROID_KEY_PASSWORD" ]]; then
+            echo "Signing secrets are not configured; uploading unsigned release APK."
+            exit 0
+          fi
+
+          : "${ANDROID_KEYSTORE_BASE64:?Missing ANDROID_KEYSTORE_BASE64 secret}"
+          : "${ANDROID_KEYSTORE_PASSWORD:?Missing ANDROID_KEYSTORE_PASSWORD secret}"
+          : "${ANDROID_KEY_PASSWORD:?Missing ANDROID_KEY_PASSWORD secret}"
+
+          umask 077
+          keystore="$RUNNER_TEMP/audinaut-release.jks"
+          aligned_apk="$RUNNER_TEMP/audinaut-release-aligned.apk"
+          build_tools="$ANDROID_HOME/build-tools/27.0.3"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+
+          shopt -s failglob
+          for apk in app/build/outputs/apk/release/*-unsigned.apk; do
+            signed_apk="${apk%-unsigned.apk}.apk"
+            "$build_tools/zipalign" -f 4 "$apk" "$aligned_apk"
+            "$build_tools/apksigner" sign \
+              --ks "$keystore" \
+              --ks-key-alias audinaut \
+              --ks-pass env:ANDROID_KEYSTORE_PASSWORD \
+              --key-pass env:ANDROID_KEY_PASSWORD \
+              --min-sdk-version 19 \
+              --v1-signing-enabled true \
+              --out "$signed_apk" "$aligned_apk"
+            "$build_tools/apksigner" verify --verbose --min-sdk-version 19 "$signed_apk"
+            rm -- "$apk"
+          done
+
+      - name: Clean up signing files
+        if: ${{ always() }}
+        run: rm -f -- "$RUNNER_TEMP/audinaut-release.jks" "$RUNNER_TEMP/audinaut-release-aligned.apk"
+
       - name: Upload debug and release APKs
         uses: actions/upload-artifact@v7
         with:

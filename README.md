@@ -5,10 +5,15 @@ An [Airsonic] client for Android.
 
 ## Android builds
 
-Pushes to `dev` build debug and unsigned release APKs in GitHub Actions, available
+Pushes to `dev` build debug and release APKs in GitHub Actions, available
 together in the `audinaut-api19-debug` artifact on the workflow run. The APKs support Android
 4.4 (API 19), including Android 4.4.3. It compiles against API 27 using build
 tools 27.0.3 and Java 8, as required by the existing Gradle 4.6 build.
+
+Release APKs are signed when the `ANDROID_KEYSTORE_BASE64`,
+`ANDROID_KEYSTORE_PASSWORD`, and `ANDROID_KEY_PASSWORD` Actions secrets are set.
+The keystore must contain the key alias `audinaut`. Without these secrets, release
+APKs remain unsigned; partially configured secrets fail the signing step.
 
 
 <a href="https://f-droid.org/app/net.nullsum.audinaut">
