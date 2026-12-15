@@ -7,7 +7,4 @@ class Artist constructor(var id: String = "", var name: String = "") : Serializa
 
     var index: String = ""
     var closeness: Int = 0
-
-    fun sort(artists: MutableList<Artist>, ignoredArticles: MutableList<String>) {
-    }
 }
