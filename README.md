@@ -5,8 +5,8 @@ An [Airsonic] client for Android.
 
 ## Android builds
 
-Pushes to `dev` build a debug APK in GitHub Actions, available as the
-`audinaut-api19-debug` artifact on the workflow run. The APK supports Android
+Pushes to `dev` build debug and unsigned release APKs in GitHub Actions, available
+together in the `audinaut-api19-debug` artifact on the workflow run. The APKs support Android
 4.4 (API 19), including Android 4.4.3. It compiles against API 27 using build
 tools 27.0.3 and Java 8, as required by the existing Gradle 4.6 build.
 

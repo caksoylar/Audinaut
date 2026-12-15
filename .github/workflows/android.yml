@@ -40,12 +40,14 @@ jobs:
           java-version: '8'
           problem-matcher: true
 
-      - name: Build debug APK (Android 4.4.3 / API 19 minimum)
-        run: env -u ANDROID_NDK_HOME ./gradlew --no-daemon --console=plain assembleDebug
+      - name: Build debug and release APKs (Android 4.4.3 / API 19 minimum)
+        run: env -u ANDROID_NDK_HOME ./gradlew --no-daemon --console=plain assembleDebug assembleRelease
 
-      - name: Upload debug APK
+      - name: Upload debug and release APKs
         uses: actions/upload-artifact@v7
         with:
           name: audinaut-api19-debug
-          path: app/build/outputs/apk/debug/*.apk
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/release/*.apk
           if-no-files-found: error
